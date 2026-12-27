@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>淮阴师范学院长江路校区 3D 漫游</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game/game.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="校园 3D 场景"></canvas>
+<div id="fade"></div>
+<div id="hud" class="off">
+  <div id="tags" hidden></div>
+  <div id="spot" aria-live="polite"><b></b><i></i></div>
+  <div id="way" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4Z"/></svg><b></b><span></span><button aria-label="结束带路">×</button></div>
+  <output id="here"></output>
+  <div id="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.4s7-6.1 7-11.6a7 7 0 1 0-14 0c0 5.500 7 11.600 7 11.600Z"/><circle cx="12" cy="9.700" r="2.500"/></svg><b></b></div>
+  <div id="end"><div class="motto"><i role="img" aria-label="淮阴师范学院校徽"></i><div><b>坚守朴实<u>，</u>追求崇高</b><b>创大<u>，</u>申博<u>，</u>建一流</b></div></div><b>淮阴师范学院</b><span>长江路校区</span></div>
+  <button id="mini" aria-label="地图"><canvas width="320" height="320"></canvas><span></span></button>
+  <nav id="bar"></nav>
+  <section id="sky" class="pop" hidden>
+    <div class="hr"><button id="play" aria-label="时间流动"></button><output id="clock">16:20</output></div>
+    <input id="hour" type="range" min="0" max="24" step="0.05" aria-label="时间">
+    <div class="seg" id="sea" role="radiogroup" aria-label="季节"></div>
+    <div class="seg" id="wx" role="radiogroup" aria-label="天气"></div>
+  </section>
+  <section id="cast" class="pop" hidden>
+    <div class="cast" role="radiogroup" aria-label="人物"></div>
+  </section>
+  <section id="tour" class="pop" hidden aria-label="四季漫游"></section>
+  <section id="set" class="pop" hidden>
+    <div class="seg" id="qual" role="radiogroup" aria-label="画质"></div>
+    <label>楼名<span class="seg" id="tagm" role="radiogroup" aria-label="楼名"></span></label>
+    <label>声音<input id="vol" type="range" min="0" max="1" step="0.01"></label>
+    <label>视角灵敏度<input id="sens" type="range" min="0.3" max="2.5" step="0.05"></label>
+    <p>非官方作品。校徽归淮阴师范学院所有。地图数据 © OpenStreetMap contributors。人物形象由作者提供。素材：Poly Haven（CC0）、Microsoft Rocketbox（MIT）、MakeHuman（CC0）、three.js（MIT）、知芒星、马善政、刘建毛草、Yuji Boku 与思源字体（OFL）。</p>
+  </section>
+  <div id="keys"></div>
+  <div id="touch" hidden><div id="stick"><u></u></div><div id="pad"></div></div>
+</div>
+<div id="map" hidden>
+  <section id="find"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="找楼、食堂、快递…" aria-label="搜索地点" autocomplete="off" enterkeyhint="search"></label><div id="cats"></div><div id="list"></div></section>
+  <section id="plan"><canvas></canvas><div id="pins"></div><div id="card" hidden><p><b></b><small></small></p><button id="lead">带路</button><button id="jump">直达</button></div></section>
+  <button class="x" aria-label="关闭">×</button>
+</div>
+<main id="title">
+  <div class="motto"><i role="img" aria-label="淮阴师范学院校徽"></i><div><b>坚守朴实<u>，</u>追求崇高</b><b>创大<u>，</u>申博<u>，</u>建一流</b></div></div>
+  <h1>淮阴师范学院</h1><h2>长江路校区</h2>
+  <div id="load"><s></s></div>
+  <div id="pick" class="cast" role="radiogroup" aria-label="人物" hidden></div>
+  <button id="go" hidden>进入校园</button>
+  <small id="nb">个人制作 · 非官方作品</small>
+</main>
+<div id="fps" hidden></div>
+<script>
+(function(){var P=window.__PACK={},M={"bld.bin":0,"maps.bin":1,"people.bin":2,"ground.bin":3,"water.bin":3,"nav.bin":3,"signs.bin":3,"decal.bin":3,"ground_a0.webp":4,"ground_a1.webp":4,"ground_n0.webp":4,"ground_n1.webp":4,"trees.bin":5,"green.bin":5,"bark_a.webp":5,"bark_n.webp":5,"leaf_a0.webp":5,"leaf_a1.webp":5,"leaf_a2.webp":5,"leaf_n0.webp":5,"leaf_n1.webp":5,"leaf_n2.webp":5,"litter_a.webp":5,"litter_n.webp":5,"wall_a0.webp":6,"wall_a1.webp":6,"wall_n0.webp":6,"wall_n1.webp":6,"people_a.webp":6,"signs.webp":6,"waternormals.jpg":6,"pl_A.webp":7,"pl_D.webp":7,"pl_HX.webp":7,"pl_YB.webp":7},L={},H=window.__PACK_HTTP=/^http/.test(location.protocol);window.__P=function(n,s){P[n]=s};
+function file(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=function(){s.remove();ok()};s.onerror=function(){no(new Error(u))};document.head.appendChild(s)})}
+async function net(u,add){var r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);var R=r.body.getReader(),A=[],n=0,o=0;for(;;){var x=await R.read();if(x.done)break;A.push(x.value);n+=x.value.length;add(x.value.length*.75)}var b=new Uint8Array(n);A.forEach(function(c){b.set(c,o);o+=c.length});new TextDecoder().decode(b).split('__P("').slice(1).forEach(function(t){var i=t.indexOf('","');P[t.slice(0,i)]=t.slice(i+3,t.lastIndexOf('")'))})}
+window.__PACK_LOAD=async function(n,add){var k=M[n],u='game/data/'+k+'.js';if(!L[k])L[k]=(H?net(u,add):file(u)).finally(function(){L[k]=null});await L[k];if(!P[n])return window.__PACK_LOAD(n,add)}})();
+</script>
+<script src="game/game.js"></script>
+</body>
+</html>
